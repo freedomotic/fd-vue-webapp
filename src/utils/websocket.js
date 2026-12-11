@@ -1,20 +1,14 @@
 import EventBus from '@/utils/event-bus'
+import { FD_EVENT_WS_URL } from './config'
 import store from '../store'
 
 var eventWS = null
-var url = null
-var host = window.location.hostname
 
 export default {
 
   openWebSockets () {
-    console.log('Opening websockets ' + host)
-    if (window.location.host === 'fd-vue-webapp.herokuapp.com') {
-      url = 'ws://165.227.172.191:9111/v3/ws/event/'
-    } else {
-      url = 'ws://' + host + ':9111/v3/ws/event/'
-    }
-    eventWS = new WebSocket(url)
+    console.log('Opening websockets ' + FD_EVENT_WS_URL)
+    eventWS = new WebSocket(FD_EVENT_WS_URL)
     eventWS.addEventListener('open', function (e) {
       console.log('event websocket opened', e)
     })

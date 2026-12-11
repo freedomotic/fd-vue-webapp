@@ -1,6 +1,10 @@
 .DS_Store
 node_modules/
 dist/
+# Local Vue CLI env overrides (see .env.example); committed defaults such
+# as .env.test intentionally remain tracked
+.env.local
+.env.*.local
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
