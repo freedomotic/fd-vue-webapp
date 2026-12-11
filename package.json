@@ -5,8 +5,9 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
+    "build:test": "vue-cli-service build --mode test",
     "lint": "vue-cli-service lint",
-    "start": "node server.js"
+    "start": "vue-cli-service build --mode ${NODE_ENV:-production} && node server.js"
   },
   "dependencies": {
     "@quasar/extras": "^1.0.0",

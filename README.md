@@ -85,6 +85,38 @@ npm run serve
 npm run build
 ```
 
+### Configuring the Freedomotic API endpoint
+
+The REST (and websocket) endpoint is configured through the
+`VUE_APP_FD_API_URL` environment variable (Vue CLI only embeds
+`VUE_APP_*` variables, and does so at build time — see
+[Vue CLI mode and env variables](https://cli.vuejs.org/guide/mode-and-env.html)).
+There is no deployment-specific host hardcoded in `src/` any more; the
+endpoint is resolved in `src/utils/config.js`, which is used by both
+`src/utils/fd-axios.js` and `src/utils/websocket.js`.
+
+* `.env.development` / `.env.production` — leave `VUE_APP_FD_API_URL`
+  unset (the default) to talk to Freedomotic at
+  `http://<hostname-of-the-webapp>:9111/v3`, which works for local
+  development over both `localhost` and LAN addresses.
+* `.env.test` — demo deployment, points at
+  `http://165.227.172.191:9111/v3`.
+* To use a different Freedomotic instance, copy `.env.example` to
+  `.env.local` (git-ignored) or export the variable in your shell,
+  e.g. `VUE_APP_FD_API_URL=http://localhost:9111/v3 npm run build`,
+  then rebuild/restart the app.
+
+On Heroku, set the `NODE_ENV` config variable to `test` and invoke
+`npm run start`. The start script builds the app with
+`--mode ${NODE_ENV:-production}` (so it loads `.env.test`) and then
+serves `dist/` via `server.js`:
+
+``` bash
+heroku config:set NODE_ENV=test
+npm run start   # or, locally: NODE_ENV=test npm run start
+# equivalently, without serving: npm run build:test
+```
+
 # Contributing
 
 If you like to contribute to this project, please follow our guidelines, available [here](https://github.com/freedomotic/fd-vue-webapp/blob/master/CONTRIBUTING.md).
