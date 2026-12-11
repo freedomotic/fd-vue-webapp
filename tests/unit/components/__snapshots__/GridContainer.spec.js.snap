@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`GridContainer matches the snapshot 1`] = `
+"<div class="parent-box">
+  <div class="item">one</div>
+</div>"
+`;

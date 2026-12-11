@@ -85,6 +85,33 @@ npm run serve
 npm run build
 ```
 
+### Testing
+
+Unit/component, integration and snapshot tests live under `tests/`
+(`tests/unit/components`, `tests/unit/store`, `tests/unit/utils`,
+`tests/integration`) and run with Jest + Vue Test Utils for Vue 2
+(see `jest.config.js`). Quasar components are stubbed in tests
+(`tests/helpers/quasar-stubs.js`), so no running Freedomotic instance
+or browser is needed.
+
+``` bash
+# run the whole suite (components, integration, utils/store, snapshots)
+npm test
+
+# only unit tests / only integration tests
+npm run test:unit
+npm run test:integration
+
+# watch mode, coverage, and snapshot update
+npm run test:watch
+npm run test:coverage
+npm run test:update   # jest -u: regenerate snapshots in tests/**/__snapshots__
+```
+
+Snapshot failures mean the rendered markup changed: review the diff
+and, if the change is intentional, refresh the snapshots with
+`npm run test:update`.
+
 # Contributing
 
 If you like to contribute to this project, please follow our guidelines, available [here](https://github.com/freedomotic/fd-vue-webapp/blob/master/CONTRIBUTING.md).

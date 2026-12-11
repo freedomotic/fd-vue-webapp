@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`InfoBox matches the snapshot 1`] = `
+"<div>
+  <div class="qcard-stub inner-text" style="color: rgb(68, 68, 68);">
+    <div class="qcardsection-stub"><i data-icon="schedule" class="q-icon-stub"></i></div>
+    <div class="qcardsection-stub inner-text">Automations</div>
+  </div>
+</div>"
+`;
